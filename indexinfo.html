@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Refeitório</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="barra-topo-completa">
+
+        <div class="logo">
+            <img src="images/download.png" alt="Logo">
+            <h1>Refeitório</h1>
+        </div>
+
+        <div class="usuario-topo">
+            <p>Olá, {{ usuario.nome }} — {{ usuario.turma }}</p>
+            <button><i class="fa-regular fa-bell"></i></button>
+            <button><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+        </div>
+
+    </div>
+
+    <div class="container">
+
+        <aside class="barra-lateral">
+
+            <div class="perfil">
+
+                <div class="avatar">
+                    {{ usuario.iniciais }}
+                </div>
+
+                <h2>{{ usuario.nome }}</h2>
+
+                <p>{{ usuario.turma }}</p>
+
+                <div class="strikes">
+
+                    <div class="texto-strikes">
+                        <span>strikes ativos</span>
+                        <strong>{{ usuario.strikes }}/2</strong>
+                    </div>
+
+                    <div class="barra-strikes">
+                        <div class="progresso-strikes" style="width: calc({{ usuario.strikes }} / 2 * 100%)"></div>
+                    </div>
+
+                    <small>expira em {{ usuario.data_expiracao }}</small>
+
+                </div>
+
+            </div>
+
+            <nav class="menu">
+
+                <h3>MENU</h3>
+
+                <a href="#" class="ativo">
+                    <img src="images/simbolo.png" alt="Cardápio" class="icone-menu">
+                    Cardápio
+                </a>
+
+                <a href="#">
+                    <img src="images/configuracao.png" alt="Configurações" class="icone-menu">
+                    Configurações
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="conteudo">
+
+            <section class="secao-cardapio">
+
+                <h1>CARDÁPIO</h1>
+
+                <p class="data">{{ data_atual }}</p>
+
+                <div class="abas">
+                    <button class="aba ativa" onclick="trocarAba(this, 'hoje')">HOJE</button>
+                    <button class="aba" onclick="trocarAba(this, 'amanha')">AMANHÃ</button>
+                    <button class="aba" onclick="trocarAba(this, 'depois')">DEPOIS</button>
+                </div>
+
+                <p class="hoje" id="label-dia">Hoje — {{ data_resumida }}</p>
+
+                <div class="conteudo-dia" id="dia-hoje">
+                    {% for refeicao in refeicoes_hoje %}
+                    <div class="card-refeicao">
+                        <div class="conteudo-card-texto">
+                            <div class="topo-refeicao">
+                                <div class="etiquetas">
+                                    <span class="etiqueta {% if 'Almoço' in refeicao.tipo or 'Almoco' in refeicao.tipo %}almoco{% else %}lanche{% endif %}">
+                                        {{ refeicao.tipo }}
+                                    </span>
+                                    {% if refeicao.reservas %}
+                                    <span class="etiqueta reservas">{{ refeicao.reservas }} reservas</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <h2>{{ refeicao.nome }}</h2>
+                            <p class="informacoes">{{ refeicao.horario }} • {{ refeicao.local }}</p>
+                        </div>
+
+                        {% if refeicao.tem_botao %}
+                        <button class="botao-reservar">RESERVAR</button>
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    <p class="informacoes">Nenhuma refeição cadastrada para hoje.</p>
+                    {% endfor %}
+                </div>
+
+                <div class="conteudo-dia" id="dia-amanha" style="display:none">
+                    {% for refeicao in refeicoes_amanha %}
+                    <div class="card-refeicao">
+                        <div class="conteudo-card-texto">
+                            <div class="topo-refeicao">
+                                <div class="etiquetas">
+                                    <span class="etiqueta {% if 'Almoço' in refeicao.tipo or 'Almoco' in refeicao.tipo %}almoco{% else %}lanche{% endif %}">
+                                        {{ refeicao.tipo }}
+                                    </span>
+                                    {% if refeicao.reservas %}
+                                    <span class="etiqueta reservas">{{ refeicao.reservas }} reservas</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <h2>{{ refeicao.nome }}</h2>
+                            <p class="informacoes">{{ refeicao.horario }} • {{ refeicao.local }}</p>
+                        </div>
+
+                        {% if refeicao.tem_botao %}
+                        <button class="botao-reservar">RESERVAR</button>
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    <p class="informacoes">Nenhuma refeição cadastrada para amanhã.</p>
+                    {% endfor %}
+                </div>
+
+                <div class="conteudo-dia" id="dia-depois" style="display:none">
+                    {% for refeicao in refeicoes_depois %}
+                    <div class="card-refeicao">
+                        <div class="conteudo-card-texto">
+                            <div class="topo-refeicao">
+                                <div class="etiquetas">
+                                    <span class="etiqueta {% if 'Almoço' in refeicao.tipo or 'Almoco' in refeicao.tipo %}almoco{% else %}lanche{% endif %}">
+                                        {{ refeicao.tipo }}
+                                    </span>
+                                    {% if refeicao.reservas %}
+                                    <span class="etiqueta reservas">{{ refeicao.reservas }} reservas</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <h2>{{ refeicao.nome }}</h2>
+                            <p class="informacoes">{{ refeicao.horario }} • {{ refeicao.local }}</p>
+                        </div>
+
+                        {% if refeicao.tem_botao %}
+                        <button class="botao-reservar">RESERVAR</button>
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    <p class="informacoes">Nenhuma refeição cadastrada para os próximos dias.</p>
+                    {% endfor %}
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="javascript.js"></script>
+</body>
+</html>

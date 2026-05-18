@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Refeitório</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="barra-topo-completa">
+
+        <div class="logo">
+            <img src="images/download.png" alt="Logo">
+            <h1>Refeitório</h1>
+        </div>
+
+        <div class="usuario-topo">
+            <p>Olá, João da Silva — 2º informática</p>
+            <button><i class="fa-regular fa-bell"></i></button>
+            <button><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+        </div>
+
+    </div>
+
+    <div class="container">
+
+        <aside class="barra-lateral">
+
+            <div class="perfil">
+
+                <div class="avatar">
+                    JS
+                </div>
+
+                <h2>João da Silva</h2>
+
+                <p>2º informática</p>
+
+                <div class="strikes">
+
+                    <div class="texto-strikes">
+                        <span>strikes ativos</span>
+                        <strong>1/2</strong>
+                    </div>
+
+                    <div class="barra-strikes">
+                        <div class="progresso-strikes" style="width: 50%;"></div>
+                    </div>
+
+                    <small>expira em 10 jun 2025</small>
+
+                </div>
+
+            </div>
+
+            <nav class="menu">
+
+                <h3>MENU</h3>
+
+                <a href="#" class="ativo">
+                    <img src="images/simbolo.png" alt="Cardápio" class="icone-menu">
+                    Cardápio
+                </a>
+
+                <a href="#">
+                    <img src="images/configuracao.png" alt="Configurações" class="icone-menu">
+                    Configurações
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="conteudo">
+
+            <section class="secao-cardapio">
+
+                <h1>CARDÁPIO</h1>
+
+                <p class="data">Quarta-feira, 20 de maio de 2025</p>
+
+                <div class="abas">
+                    <button class="aba ativa" onclick="trocarAba(this, 'hoje')">HOJE</button>
+                    <button class="aba" onclick="trocarAba(this, 'amanha')">AMANHÃ</button>
+                    <button class="aba" onclick="trocarAba(this, 'depois')">DEPOIS</button>
+                </div>
+
+                <p class="hoje" id="label-dia">Hoje — 20 de maio</p>
+
+                <div class="conteudo-dia" id="dia-hoje">
+                    <div class="card-refeicao">
+                        <div class="conteudo-card-texto">
+                            <div class="topo-refeicao">
+                                <div class="etiquetas">
+                                    <span class="etiqueta lanche">Lanche da manhã</span>
+                                </div>
+                            </div>
+                            <h2>Fruta e iogurte</h2>
+                            <p class="informacoes">15h00 • pátio principal</p>
+                        </div>
+                    </div>
+
+                    <div class="card-refeicao">
+                        <div class="conteudo-card-texto">
+                            <div class="topo-refeicao">
+                                <div class="etiquetas">
+                                    <span class="etiqueta almoco">Almoço</span>
+                                    
+                                    <span class="etiqueta reservas">182 reservas</span>
+                                </div>
+                            </div>
+                            <h2>Arroz, feijão, frango grelhado e salada</h2>
+                            <p class="informacoes">11h30 até 13h00 • Refeitório</p>
+                        </div>
+
+                        <button class="botao-reservar">RESERVAR</button>
+                    </div>
+
+                    </div>
+
+                <div class="conteudo-dia" id="dia-amanha" style="display:none">
+                    <div class="card-refeicao">
+                        <div class="conteudo-card-texto">
+                            <div class="topo-refeicao">
+                                <div class="etiquetas">
+                                    <span class="etiqueta almoco">Almoço</span>
+                                </div>
+                            </div>
+                            <h2>Arroz com feijão e carne moída</h2>
+                            <p class="informacoes">11h30 até 13h00 • Refeitório</p>
+                        </div>
+                        <button class="botao-reservar">RESERVAR</button>
+                    </div>
+
+                    </div>
+
+                <div class="conteudo-dia" id="dia-depois" style="display:none">
+                    <div class="card-refeicao">
+                        <div class="conteudo-card-texto">
+                            <div class="topo-refeicao">
+                                <div class="etiquetas">
+                                    <span class="etiqueta lanche">Lanche da tarde</span>
+                                </div>
+                            </div>
+                            <h2>Bolo de cenoura com suco</h2>
+                            <p class="informacoes">16h00 • Pátio</p>
+                        </div>
+                    </div>
+
+                    </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="javascript.js"></script>
+</body>
+</html>
